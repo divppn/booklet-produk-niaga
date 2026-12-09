@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B1222"/><stop offset=".7" stop-color="#14223D"/><stop offset="1" stop-color="#1B2D4F"/></linearGradient>
+<radialGradient id="glow" cx=".72" cy=".3" r=".5"><stop offset="0" stop-color="#14B8A6" stop-opacity=".45"/><stop offset="1" stop-color="#14B8A6" stop-opacity="0"/></radialGradient>
+<radialGradient id="gglow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#F2C14E" stop-opacity=".55"/><stop offset="1" stop-color="#F2C14E" stop-opacity="0"/></radialGradient>
+<linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFDE82"/><stop offset="1" stop-color="#DAA341"/></linearGradient>
+<linearGradient id="gnd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1E293B"/><stop offset="1" stop-color="#0F172A"/></linearGradient>
+<linearGradient id="pv" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2563EB"/><stop offset="1" stop-color="#1E3A8A"/></linearGradient>
+</defs>
+<rect width="800" height="450" fill="url(#sky)"/><rect width="800" height="450" fill="url(#glow)"/><circle cx="60" cy="40" r="1.2" fill="#CBD5E1" opacity="0.6"/><circle cx="140" cy="90" r="1" fill="#CBD5E1" opacity="0.4"/><circle cx="250" cy="30" r="1.4" fill="#CBD5E1" opacity="0.5"/><circle cx="380" cy="70" r="1" fill="#CBD5E1" opacity="0.35"/><circle cx="520" cy="35" r="1.2" fill="#CBD5E1" opacity="0.5"/><circle cx="640" cy="80" r="1" fill="#CBD5E1" opacity="0.4"/><circle cx="730" cy="45" r="1.5" fill="#CBD5E1" opacity="0.6"/><circle cx="700" cy="130" r="1" fill="#CBD5E1" opacity="0.3"/><circle cx="90" cy="150" r="1" fill="#CBD5E1" opacity="0.3"/>
+<rect y="360" width="800" height="90" fill="url(#gnd)"/><line x1="0" y1="360" x2="800" y2="360" stroke="#334155" stroke-width="2"/>
+
+<circle cx="110" cy="80" r="30" fill="#FDE68A" opacity=".9"/><circle cx="122" cy="72" r="27" fill="#0F1A30"/>
+<path d="M90 200 L270 100 L450 200 Z" fill="#334155" stroke="#334155" stroke-width="3"/>
+<rect x="110" y="200" width="320" height="160" fill="#1E293B" stroke="#334155" stroke-width="3"/>
+<rect x="130" y="225" width="60" height="50" rx="3" fill="#F2C14E" opacity=".85"/><circle cx="160" cy="250" r="40" fill="url(#gglow)"/>
+<rect x="210" y="240" width="200" height="120" fill="#0B1222" stroke="#334155" stroke-width="2"/>
+<line x1="210" y1="256" x2="410" y2="256" stroke="#1E293B" stroke-width="2"/><line x1="210" y1="272" x2="410" y2="272" stroke="#1E293B" stroke-width="2"/><line x1="210" y1="288" x2="410" y2="288" stroke="#1E293B" stroke-width="2"/><line x1="210" y1="304" x2="410" y2="304" stroke="#1E293B" stroke-width="2"/><line x1="210" y1="320" x2="410" y2="320" stroke="#1E293B" stroke-width="2"/><line x1="210" y1="336" x2="410" y2="336" stroke="#1E293B" stroke-width="2"/>
+<g transform="translate(222 294)" opacity=".95"><path d="M0 52 V34 Q3 25 20 22 L44 5 Q54 0 70 0 H120 Q136 0 148 10 L166 25 Q182 28 186 38 V52 Z" fill="#E2E8F0"/><path d="M50 9 Q58 5 70 5 H96 V25 H38 Z M102 5 H118 Q130 5 140 14 L150 25 H102 Z" fill="#1E3A5F"/><circle cx="42" cy="52" r="13" fill="#0F172A"/><circle cx="42" cy="52" r="6" fill="#94A3B8"/><circle cx="148" cy="52" r="13" fill="#0F172A"/><circle cx="148" cy="52" r="6" fill="#94A3B8"/></g>
+<g transform="translate(470 200)"><rect width="54" height="80" rx="10" fill="#E2E8F0"/><rect x="9" y="10" width="36" height="20" rx="4" fill="#042F2E"/><text x="27" y="25" text-anchor="middle" font-family="Courier New,monospace" font-weight="700" font-size="11" fill="#5EEAD4">kWh</text><path transform="translate(17,36) scale(0.8)" d="M14 0 L0 26 H11 L7 46 L24 17 H13 L19 0 Z" fill="url(#gold)"/></g>
+<line x1="450" y1="200" x2="450" y2="360" stroke="#334155" stroke-width="3"/>
+<path d="M497 280 C497 330 430 330 410 330" stroke="#14B8A6" stroke-width="5" fill="none"/>
+<path d="M497 200 C497 150 560 120 600 120" stroke="#3B82F6" stroke-width="2.5" fill="none" stroke-dasharray="6 5"/>
+<g transform="translate(600 70)"><rect width="160" height="110" rx="14" fill="#1E293B" stroke="#3B82F6" stroke-width="2"/><text x="80" y="34" text-anchor="middle" font-family="Arial,sans-serif" font-weight="800" font-size="16" fill="#E2E8F0">CSMS PLN</text>
+<rect x="18" y="50" width="124" height="12" rx="6" fill="#334155"/><rect x="18" y="50" width="84" height="12" rx="6" fill="#14B8A6"/><rect x="18" y="74" width="124" height="12" rx="6" fill="#334155"/><rect x="18" y="74" width="50" height="12" rx="6" fill="#F2C14E"/></g>
+<g transform="translate(680 270)"><circle r="56" fill="#0B1222" stroke="#DAA341" stroke-width="4"/>
+<path d="M0 0 L0 -56 A56 56 0 0 1 48.5 28 Z" fill="#F2C14E" opacity=".3"/>
+<line x1="0" y1="0" x2="0" y2="-38" stroke="#E2E8F0" stroke-width="4" stroke-linecap="round"/><line x1="0" y1="0" x2="26" y2="10" stroke="#E2E8F0" stroke-width="4" stroke-linecap="round"/><circle r="5" fill="#F2C14E"/>
+<text y="82" text-anchor="middle" font-family="Arial,sans-serif" font-weight="800" font-size="15" fill="#F2C14E">22.00–05.00</text></g>
+</svg>

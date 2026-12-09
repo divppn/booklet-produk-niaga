@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B1222"/><stop offset=".7" stop-color="#14223D"/><stop offset="1" stop-color="#1B2D4F"/></linearGradient>
+<radialGradient id="glow" cx=".72" cy=".3" r=".5"><stop offset="0" stop-color="#3B82F6" stop-opacity=".45"/><stop offset="1" stop-color="#3B82F6" stop-opacity="0"/></radialGradient>
+<radialGradient id="gglow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#F2C14E" stop-opacity=".55"/><stop offset="1" stop-color="#F2C14E" stop-opacity="0"/></radialGradient>
+<linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFDE82"/><stop offset="1" stop-color="#DAA341"/></linearGradient>
+<linearGradient id="gnd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1E293B"/><stop offset="1" stop-color="#0F172A"/></linearGradient>
+<linearGradient id="pv" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2563EB"/><stop offset="1" stop-color="#1E3A8A"/></linearGradient>
+</defs>
+<rect width="800" height="450" fill="url(#sky)"/><rect width="800" height="450" fill="url(#glow)"/><circle cx="60" cy="40" r="1.2" fill="#CBD5E1" opacity="0.6"/><circle cx="140" cy="90" r="1" fill="#CBD5E1" opacity="0.4"/><circle cx="250" cy="30" r="1.4" fill="#CBD5E1" opacity="0.5"/><circle cx="380" cy="70" r="1" fill="#CBD5E1" opacity="0.35"/><circle cx="520" cy="35" r="1.2" fill="#CBD5E1" opacity="0.5"/><circle cx="640" cy="80" r="1" fill="#CBD5E1" opacity="0.4"/><circle cx="730" cy="45" r="1.5" fill="#CBD5E1" opacity="0.6"/><circle cx="700" cy="130" r="1" fill="#CBD5E1" opacity="0.3"/><circle cx="90" cy="150" r="1" fill="#CBD5E1" opacity="0.3"/>
+<rect y="360" width="800" height="90" fill="url(#gnd)"/><line x1="0" y1="360" x2="800" y2="360" stroke="#334155" stroke-width="2"/>
+
+<g stroke="#DAA341" stroke-width="4" fill="none"><path d="M120 360 V80 M150 360 V80 M120 80 H520 M120 80 L150 110"/><path d="M120 360 L150 320"/><path d="M120 320 L150 280"/><path d="M120 280 L150 240"/><path d="M120 240 L150 200"/><path d="M120 200 L150 160"/><path d="M120 160 L150 120"/><path d="M120 120 L150 80"/></g>
+<line x1="470" y1="80" x2="470" y2="150" stroke="#94A3B8" stroke-width="2"/><rect x="452" y="150" width="36" height="22" fill="#F2C14E"/>
+<rect x="200" y="200" width="250" height="160" fill="#1E293B" stroke="#334155" stroke-width="3"/><rect x="200" y="150" width="250" height="50" fill="none" stroke="#475569" stroke-width="3" stroke-dasharray="8 6"/>
+<rect x="220" y="220" width="36" height="28" rx="2" fill="#F2C14E" opacity="0.85"/><rect x="276" y="220" width="36" height="28" rx="2" fill="#F2C14E" opacity="0.85"/><rect x="332" y="220" width="36" height="28" rx="2" fill="#0F172A" opacity="1"/><rect x="388" y="220" width="36" height="28" rx="2" fill="#0F172A" opacity="1"/><rect x="220" y="268" width="36" height="28" rx="2" fill="#F2C14E" opacity="0.85"/><rect x="276" y="268" width="36" height="28" rx="2" fill="#F2C14E" opacity="0.85"/><rect x="332" y="268" width="36" height="28" rx="2" fill="#F2C14E" opacity="0.85"/><rect x="388" y="268" width="36" height="28" rx="2" fill="#F2C14E" opacity="0.85"/><rect x="220" y="316" width="36" height="28" rx="2" fill="#F2C14E" opacity="0.85"/><rect x="276" y="316" width="36" height="28" rx="2" fill="#F2C14E" opacity="0.85"/><rect x="332" y="316" width="36" height="28" rx="2" fill="#0F172A" opacity="1"/><rect x="388" y="316" width="36" height="28" rx="2" fill="#0F172A" opacity="1"/>
+<g transform="translate(540 150)"><rect width="200" height="190" rx="14" fill="#1E293B" stroke="#334155" stroke-width="2"/>
+<text x="100" y="32" text-anchor="middle" font-family="Arial,sans-serif" font-weight="800" font-size="15" fill="#E2E8F0">Penyalaan bertahap</text>
+<rect x="28" y="120" width="28" height="40" rx="4" fill="url(#gold)"/><rect x="68" y="90" width="28" height="70" rx="4" fill="url(#gold)"/><rect x="108" y="60" width="28" height="100" rx="4" fill="url(#gold)"/><rect x="148" y="40" width="28" height="120" rx="4" fill="#334155"/>
+<path d="M42 110 L82 82 L122 52 L162 32" stroke="#3B82F6" stroke-width="3" fill="none" stroke-dasharray="5 4"/></g>
+
+</svg>

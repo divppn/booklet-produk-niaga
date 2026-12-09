@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="id" class="gate-lock">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Booklet Digital Produk Niaga PLN — katalog produk, status masa berlaku, dan repositori petunjuk teknis.">
+  <meta name="theme-color" content="#0F172A">
+  <title>Booklet Digital Produk Niaga PLN</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%230B2E59'/%3E%3Cpath d='M13 3 6 14h5l-1 7 7-11h-5l1-7z' fill='%23F5B700'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/main.css">
+  <link rel="stylesheet" href="assets/css/theme-biz.css">
+  <link rel="stylesheet" href="assets/css/auth.css">
+  <style>[data-admin]{display:none!important}</style>
+</head>
+<body class="theme-biz">
+<div id="gate" class="gate" hidden>
+  <div class="gate-card">
+    <img src="assets/img/logo-pln.png" alt="PLN" class="gate-logo">
+    <h1>Booklet Digital<br><span>Produk Niaga</span></h1>
+    <p class="gate-sub">Divisi Pengembangan Produk Niaga · PT PLN (Persero)</p>
+    <form autocomplete="on">
+      <label>Nama pengguna<input id="gate-u" name="u" autocomplete="username" required autocapitalize="none" spellcheck="false"></label>
+      <label>Kata sandi<input id="gate-p" name="p" type="password" autocomplete="current-password" required></label>
+      <p class="gate-err" role="alert"></p>
+      <button type="submit">Masuk</button>
+    </form>
+    <p class="gate-note">Akses terbatas untuk internal PLN. Data dan dokumen terenkripsi; hubungi pengelola booklet untuk akun.</p>
+  </div>
+</div>
+
+  <a class="skip" href="#app">Lewati ke konten</a>
+  <header id="topbar" class="bz-top"></header>
+  <nav id="subnav" class="bz-subnav" aria-label="Navigasi utama"></nav>
+  <div id="banners"></div>
+  <main id="app" tabindex="-1">
+    <noscript><p style="padding:2rem">Aplikasi ini memerlukan JavaScript. Aktifkan JavaScript pada browser Anda.</p></noscript>
+  </main>
+  <footer id="footer" class="bz-footer"></footer>
+  <div id="modal" class="modal" hidden></div>
+  <div id="toast" class="toast" role="status" hidden></div>
+
+  <!-- Urutan pemuatan: data master → core → komponen → halaman → aplikasi -->
+    <script src="assets/js/auth.js"></script>
+  <script src="assets/js/core.js"></script>
+  <script src="assets/js/components.js"></script>
+  <script src="assets/js/views.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

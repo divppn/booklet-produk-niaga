@@ -1,0 +1,17 @@
+.gate-lock body{overflow:hidden}
+.gate{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;
+ background:radial-gradient(1200px 600px at 15% -10%,rgba(245,183,0,.18),transparent 60%),radial-gradient(900px 500px at 110% 110%,rgba(10,114,186,.35),transparent 60%),#07152B;font-family:"Nunito Sans",Arial,sans-serif}
+.gate[hidden]{display:none}
+.gate-card{width:100%;max-width:400px;background:rgba(15,27,51,.92);border:1px solid rgba(148,163,184,.22);border-radius:18px;padding:34px 30px 26px;box-shadow:0 24px 60px rgba(0,0,0,.45);color:#E2E8F0}
+.gate-logo{height:46px;width:auto;display:block;margin:0 0 18px}
+.gate h1{margin:0;font-size:26px;line-height:1.15;font-weight:800;color:#fff}.gate h1 span{color:#F5B700}
+.gate-sub{margin:8px 0 22px;font-size:13px;color:#94A3B8}
+.gate label{display:block;font-size:13px;font-weight:700;color:#CBD5E1;margin:0 0 14px}
+.gate input{display:block;width:100%;box-sizing:border-box;margin-top:6px;padding:12px 14px;border-radius:10px;border:1px solid #334155;background:#0B1730;color:#fff;font:inherit;font-size:15px;outline:none}
+.gate input:focus{border-color:#F5B700;box-shadow:0 0 0 3px rgba(245,183,0,.2)}
+.gate-err{min-height:18px;margin:2px 0 10px;font-size:13px;color:#F87171}
+.gate button{width:100%;padding:12px;border:0;border-radius:10px;background:#F5B700;color:#0B1730;font:inherit;font-weight:800;font-size:15px;cursor:pointer}
+.gate button:disabled{opacity:.6;cursor:wait}
+.gate-note{margin:18px 0 0;font-size:12px;line-height:1.5;color:#64748B}
+.gate-out{margin-left:10px;padding:7px 14px;border-radius:999px;border:1px solid rgba(148,163,184,.35);background:transparent;color:inherit;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.gate-out:hover{border-color:#F5B700;color:#F5B700}
