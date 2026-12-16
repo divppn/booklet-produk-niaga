@@ -447,9 +447,11 @@
   /* ---------- Halaman capaian HCS ---------- */
   function hcsPage(p, C, H, kat) {
     var BLN = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agt', 'Sep', 'Okt', 'Nov', 'Des'], T = H.total, M = H.bulanan, n = M.bulan.length - 1;
+    var bA = BLN[+M.bulan[n].slice(4) - 1], ytd = 'Jan–' + bA, nb26 = M.bulan.filter(function (m) { return m.slice(0, 4) === '2026'; }).length;
+    var tot = function (j) { return M.kwhPB[j] + M.kwhPD[j]; }, pk = 12; for (var q = 12; q <= n; q++) if (tot(q) > tot(pk)) pk = q;
     var pct = function (a, b, d) { return gnf(a / b * 100, d || 0) + '%'; };
     var cap = '<div class="evh-cap pcap-card" style="--bd:' + esc(kat.warna || '#0A72BA') + '"><span class="t">CAPAIAN PRODUK</span><div class="pc-grid">' +
-      [['Pelanggan tersambung', gnf(T.tersambung), 'plg'], ['Daya', gnf(T.mva, 1), 'MVA'], ['kWh Jan–Sep 2026', gnf(T.kwh26 / 1e6, 1), 'GWh'], ['Pendapatan Jan–Sep 2026', 'Rp' + gnf(T.rp26 / 1e9, 1), 'miliar']].map(function (z) {
+      [['Pelanggan tersambung', gnf(T.tersambung), 'plg'], ['Daya', gnf(T.mva, 1), 'MVA'], ['kWh ' + ytd + ' 2026', gnf(T.kwh26 / 1e6, 1), 'GWh'], ['Pendapatan ' + ytd + ' 2026', 'Rp' + gnf(T.rp26 / 1e9, 1), 'miliar']].map(function (z) {
         return '<div><small>' + z[0] + '</small><b>' + z[1] + ' <span>' + z[2] + '</span></b></div>'; }).join('') + '</div>' +
       '<div class="pc-foot">' + gnf(T.mohon) + ' permohonan · pasang baru ' + gnf(T.pb) + ' · perubahan daya ' + gnf(T.pd) + '</div></div>';
     var facts = '<div>' + icon('trending', 18) + '<span><small>Posisi data</small>Pemakaian s.d. ' + esc(H.akhirData) + '</span></div>';
@@ -459,9 +461,9 @@
     var k1 = '<div class="ev-kp">' +
       kc('Pelanggan tersambung', gnf(T.tersambung), 'plg', 'PB ' + gnf(T.pb) + ' · PD ' + gnf(T.pd), pct(T.tersambung, T.mohon) + ' dari ' + gnf(T.mohon) + ' permohonan') +
       kc('Daya tersambung', gnf(T.mva, 1), 'MVA', 'PB 7.700 VA: ' + pct(d77.plg, T.pb) + ' pelanggan PB', 'BP terbayar Rp' + gnf(T.bp / 1e9, 1) + ' miliar') +
-      kc('Penjualan Jan–Sep 2026', gnf(T.kwh26 / 1e6, 1), 'GWh', 'Sep 2026: ' + gnf(kS / 1e6, 2) + ' GWh/bulan', '2025 (Jul–Des): ' + gnf(T.kwh25 / 1e6, 1) + ' GWh') +
-      kc('Pendapatan Jan–Sep 2026', 'Rp' + gnf(T.rp26 / 1e9, 1), 'miliar', 'Rata-rata Rp' + gnf(T.rp26 / T.kwh26) + '/kWh', '2025: Rp' + gnf(T.rp25 / 1e9, 1) + ' miliar') + '</div>' +
-      '<div class="ev-kes k-n"><b>KESIMPULAN</b><span><strong>Penjualan naik dari ' + gnf((M.kwhPB[12] + M.kwhPD[12]) / 1e6, 1) + ' GWh (Jan 2026) menjadi puncak ' + gnf((M.kwhPB[19] + M.kwhPD[19]) / 1e6, 1) + ' GWh (Agt 2026), lalu mendatar.</strong> Permohonan program ini berhenti Juli 2026 karena digantikan HCS 3.0, sehingga tidak ada lagi tambahan pelanggan. Pada September 2026, ' + pct(M.aktif[n], T.tersambung) + ' pelanggan tersambung tercatat memakai listrik (kWh &gt; 0).</span></div>' +
+      kc('Penjualan ' + ytd + ' 2026', gnf(T.kwh26 / 1e6, 1), 'GWh', bA + ' 2026: ' + gnf(kS / 1e6, 2) + ' GWh/bulan', '2025 (Jul–Des): ' + gnf(T.kwh25 / 1e6, 1) + ' GWh') +
+      kc('Pendapatan ' + ytd + ' 2026', 'Rp' + gnf(T.rp26 / 1e9, 1), 'miliar', 'Rata-rata Rp' + gnf(T.rp26 / T.kwh26) + '/kWh', '2025: Rp' + gnf(T.rp25 / 1e9, 1) + ' miliar') + '</div>' +
+      '<div class="ev-kes k-n"><b>KESIMPULAN</b><span><strong>Penjualan naik dari ' + gnf(tot(12) / 1e6, 1) + ' GWh (Jan 2026) menjadi puncak ' + gnf(tot(pk) / 1e6, 1) + ' GWh (' + BLN[+M.bulan[pk].slice(4) - 1] + ' 2026)' + (pk < n ? ', lalu mendatar di kisaran ' + gnf(tot(n) / 1e6, 1) + ' GWh (' + bA + ' 2026).' : '.') + '</strong> Permohonan program ini berhenti Juli 2026 karena digantikan HCS 3.0, sehingga tidak ada lagi tambahan pelanggan. Pada ' + ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'][+M.bulan[n].slice(4) - 1] + ' 2026, ' + pct(M.aktif[n], T.tersambung) + ' pelanggan tersambung tercatat memakai listrik (kWh &gt; 0).</span></div>' +
       '<p class="ev-note">Data: ' + esc(H.program) + ', pendahulu HCS 3.0. Pendapatan = RPPTL seluruh pemakaian pelanggan, belum dikurangi insentif tarif.</p>';
     /* bulanan */
     function chart(get, fmt, stack) {
@@ -478,7 +480,7 @@
       '<div class="pc-pane" data-ppane="rp" hidden>' + chart(function (j) { return M.rp[j]; }, function (v) { return gnf(v / 1e9, 1); }) + '</div>' +
       '<div class="pc-pane" data-ppane="akt" hidden>' + chart(function (j) { return M.aktif[j]; }, function (v) { return v >= 1e4 ? gnf(v / 1e3, 1) + 'rb' : gnf(v); }) + '<p class="ev-note">Pelanggan dengan pemakaian kWh &gt; 0 pada bulan tersebut. Januari–Juni 2025 hanya pelanggan perubahan daya program HCS 2025.</p></div>' +
       '<div class="pc-pane" data-ppane="sbg" hidden>' + chart(function (j) { return M.tersambung[j]; }, function (v) { return gnf(v); }) + '<p class="ev-note">Pelanggan berstatus sudah peremajaan menurut bulan peremajaan.</p></div>' +
-      '<p class="ev-note">' + esc(H.catatanBulanan) + '</p>';
+      (H.catatanBulanan ? '<p class="ev-note">' + esc(H.catatanBulanan) + '</p>' : '');
     /* permohonan */
     var fun = '<div class="ev-bs"><div><small>Permohonan</small><b>' + gnf(T.mohon) + ' <span>plg</span></b></div><div><small>Sudah bayar</small><b>' + gnf(T.bayar) + ' <span>' + pct(T.bayar, T.mohon) + '</span></b></div><div><small>Tersambung (peremajaan)</small><b>' + gnf(T.tersambung) + ' <span>' + pct(T.tersambung, T.mohon) + '</span></b></div><div><small>Batal / restitusi</small><b>' + gnf(T.batal + T.restitusi) + ' <span>' + pct(T.batal + T.restitusi, T.mohon, 1) + '</span></b></div></div>';
     var dt = '<div class="table-wrap"><table class="tbl"><thead><tr><th>Jenis</th><th class="num">Daya akhir</th><th class="num">Pelanggan</th><th class="num">Pangsa</th><th class="num">MVA</th></tr></thead><tbody>' +
@@ -489,12 +491,12 @@
       '<p class="ev-note">Median ' + gnf(T.durMed) + ' hari kerja. ' + gnf(T.plnMobile) + ' permohonan (' + pct(T.plnMobile, T.mohon, 1) + ') dari PLN Mobile, selebihnya dari IWOODS. ' + gnf(T.angsur) + ' pelanggan memilih angsuran BP. Tambahan daya bersih pelanggan perubahan daya ' + gnf(T.pdMvaNet, 2) + ' MVA.</p>';
     var mh = fun + dt + du;
     /* UID */
-    var ut = '<div class="table-wrap"><table class="tbl"><thead><tr><th>UID/UIW</th><th class="num">Permohonan</th><th class="num">Tersambung</th><th class="num">Batal / restitusi</th><th class="num">Daya (MVA)</th><th class="num">kWh Jan–Sep 2026 (GWh)</th><th class="num">kWh/plg/bulan</th></tr></thead><tbody>' +
-      H.uid.map(function (u) { return '<tr><td>' + esc(u.nama) + '</td><td class="num">' + gnf(u.mohon) + '</td><td class="num">' + gnf(u.plg) + '</td><td class="num">' + pct(u.batal, u.mohon, 1) + '</td><td class="num">' + gnf(u.mva, 1) + '</td><td class="num">' + gnf(u.kwh26 / 1e6, 2) + '</td><td class="num">' + (u.plg ? gnf(u.kwh26 / u.plg / 9) : '—') + '</td></tr>'; }).join('') +
-      '</tbody><tfoot><tr><td><b>Total</b></td><td class="num">' + gnf(T.mohon) + '</td><td class="num">' + gnf(T.tersambung) + '</td><td class="num">' + pct(T.batal + T.restitusi, T.mohon, 1) + '</td><td class="num">' + gnf(T.mva, 1) + '</td><td class="num">' + gnf(T.kwh26 / 1e6, 2) + '</td><td class="num">' + gnf(T.kwh26 / T.tersambung / 9) + '</td></tr></tfoot></table></div>' +
-      '<p class="ev-note">kWh/plg/bulan = kWh Jan–Sep 2026 ÷ pelanggan tersambung ÷ 9 bulan; pelanggan yang tersambung di tengah periode membuat angka ini lebih rendah dari pemakaian sebenarnya.</p>';
+    var ut = '<div class="table-wrap"><table class="tbl"><thead><tr><th>UID/UIW</th><th class="num">Permohonan</th><th class="num">Tersambung</th><th class="num">Batal / restitusi</th><th class="num">Daya (MVA)</th><th class="num">kWh ' + ytd + ' 2026 (GWh)</th><th class="num">kWh/plg/bulan</th></tr></thead><tbody>' +
+      H.uid.map(function (u) { return '<tr><td>' + esc(u.nama) + '</td><td class="num">' + gnf(u.mohon) + '</td><td class="num">' + gnf(u.plg) + '</td><td class="num">' + pct(u.batal, u.mohon, 1) + '</td><td class="num">' + gnf(u.mva, 1) + '</td><td class="num">' + gnf(u.kwh26 / 1e6, 2) + '</td><td class="num">' + (u.plg ? gnf(u.kwh26 / u.plg / nb26) : '—') + '</td></tr>'; }).join('') +
+      '</tbody><tfoot><tr><td><b>Total</b></td><td class="num">' + gnf(T.mohon) + '</td><td class="num">' + gnf(T.tersambung) + '</td><td class="num">' + pct(T.batal + T.restitusi, T.mohon, 1) + '</td><td class="num">' + gnf(T.mva, 1) + '</td><td class="num">' + gnf(T.kwh26 / 1e6, 2) + '</td><td class="num">' + gnf(T.kwh26 / T.tersambung / nb26) + '</td></tr></tfoot></table></div>' +
+      '<p class="ev-note">kWh/plg/bulan = kWh ' + ytd + ' 2026 ÷ pelanggan tersambung ÷ ' + nb26 + ' bulan; pelanggan yang tersambung di tengah periode membuat angka ini lebih rendah dari pemakaian sebenarnya.</p>';
     var cm = pcCommon(p, H);
-    var CK = [['Pelanggan & daya', true], ['Penjualan & pendapatan bulanan', true], ['Permohonan & durasi', true], ['Rincian per UID/UIW', true], ['Data Oktober 2026', false]];
+    var CK = [['Pelanggan & daya', true], ['Penjualan & pendapatan bulanan', true], ['Permohonan & durasi', true], ['Rincian per UID/UIW', true]].concat(H.catatanBulanan ? [['Data bulan terakhir lengkap', false]] : []);
     var SEC = [['ringkasan', 'Ringkasan capaian', 'target', k1], ['bulanan', 'Penjualan bulanan', 'bolt', bln], ['permohonan', 'Permohonan & penyambungan', 'list', mh],
       ['uid', 'Per UID/UIW', 'layers', ut], ['ketentuan', 'Syarat & ketentuan', 'check', cm.sk], ['periode', 'Periode & data', 'calendar', cm.per], ['dokumen', 'Dokumen', 'file', cm.dok]];
     return pcShell(p, kat, cap, facts, SEC, CK);
@@ -503,21 +505,23 @@
   /* ---------- Halaman capaian Insentif BP SPKLU/SPBKLU/Privat ---------- */
   function bpSpkluPage(p, C, H, kat) {
     var BLN = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agt', 'Sep', 'Okt', 'Nov', 'Des'], T = H.total, K = H.kategori, M = H.bulanan;
+    var n = M.bulan.length - 1, n0 = n - 12, bA = BLN[+M.bulan[n].slice(4) - 1], ytd = 'Jan–' + bA;
+    var akt = function (id, j) { return id === 'T' ? K.reduce(function (s, x) { return s + M.aktif[x.id][j]; }, 0) : M.aktif[id][j]; };
     var KC = { SPKLU: 'a', SPBKLU: 'b', PRIVAT: 'c' }, nmK = function (k) { return k.nama; };
     var gr = function (a, b) { var v = (a / b - 1) * 100; return (v >= 0 ? '+' : '') + gnf(v, 0) + '%'; };
     var cap = '<div class="evh-cap pcap-card" style="--bd:' + esc(kat.warna || '#0A72BA') + '"><span class="t">CAPAIAN PRODUK</span><div class="pc-grid">' +
-      [['Pelanggan', gnf(T.plg), 'plg'], ['Daya', gnf(T.mva, 1), 'MVA'], ['kWh Jan–Okt 2026', gnf(T.kwhYtd26 / 1e6, 1), 'GWh'], ['Pendapatan Jan–Okt 2026', 'Rp' + gnf(T.rpYtd26 / 1e9, 1), 'miliar']].map(function (z) {
+      [['Pelanggan', gnf(T.plg), 'plg'], ['Daya', gnf(T.mva, 1), 'MVA'], ['kWh ' + ytd + ' 2026', gnf(T.kwhYtd26 / 1e6, 1), 'GWh'], ['Pendapatan ' + ytd + ' 2026', 'Rp' + gnf(T.rpYtd26 / 1e9, 1), 'miliar']].map(function (z) {
         return '<div><small>' + z[0] + '</small><b>' + z[1] + ' <span>' + z[2] + '</span></b></div>'; }).join('') + '</div>' +
       '<div class="pc-foot">Pasang baru ' + gnf(T.pb) + ' · perubahan daya ' + gnf(T.pd) + ' · data ' + esc(H.mulaiData + '–' + H.akhirData) + '</div></div>';
     var facts = '<div>' + icon('trending', 18) + '<span><small>Posisi data</small>Pemakaian s.d. ' + esc(H.akhirData) + '</span></div>';
     function kc(l, v, u, sub, sub2) { return '<div class="ev-k"><small>' + esc(l) + '</small><b>' + v + ' <span>' + esc(u) + '</span></b><p class="ev-k-s">' + sub + '</p>' + (sub2 ? '<p>' + sub2 + '</p>' : '') + '</div>'; }
     var k1 = '<div class="ev-kp">' +
-      kc('Pelanggan penerima', gnf(T.plg), 'plg', 'PB ' + gnf(T.pb) + ' · PD ' + gnf(T.pd) + (T.kosong ? ' · ' + T.kosong + ' tanpa jenis transaksi' : ''), 'Aktif Okt 2026: ' + gnf(T.aktifOkt26) + ' plg') +
+      kc('Pelanggan penerima', gnf(T.plg), 'plg', 'PB ' + gnf(T.pb) + ' · PD ' + gnf(T.pd) + (T.kosong ? ' · ' + T.kosong + ' tanpa jenis transaksi' : ''), 'Aktif ' + bA + ' 2026: ' + gnf(akt('T', n)) + ' plg') +
       kc('Daya tersambung', gnf(T.mva, 1), 'MVA', 'PB ' + gnf(T.mvaPB, 1) + ' MVA · PD ' + gnf(T.mvaPD, 1) + ' MVA*', 'BP terbayar Rp' + gnf(T.bp / 1e9, 1) + ' miliar') +
-      kc('Penjualan Jan–Okt 2026', gnf(T.kwhYtd26 / 1e6, 1), 'GWh', gr(T.kwhYtd26, T.kwhYtd25) + ' dari ' + gnf(T.kwhYtd25 / 1e6, 1) + ' GWh (Jan–Okt 2025)', 'Okt 2026: ' + gnf(M.kwh.SPKLU[21] / 1e6 + M.kwh.SPBKLU[21] / 1e6 + M.kwh.PRIVAT[21] / 1e6, 1) + ' GWh/bulan') +
-      kc('Pendapatan Jan–Okt 2026', 'Rp' + gnf(T.rpYtd26 / 1e9, 1), 'miliar', gr(T.rpYtd26, T.rpYtd25) + ' dari Rp' + gnf(T.rpYtd25 / 1e9, 1) + ' miliar', 'Rata-rata Rp' + gnf(T.rpYtd26 / T.kwhYtd26) + '/kWh') + '</div>';
+      kc('Penjualan ' + ytd + ' 2026', gnf(T.kwhYtd26 / 1e6, 1), 'GWh', gr(T.kwhYtd26, T.kwhYtd25) + ' dari ' + gnf(T.kwhYtd25 / 1e6, 1) + ' GWh (' + ytd + ' 2025)', bA + ' 2026: ' + gnf(M.kwh.SPKLU[n] / 1e6 + M.kwh.SPBKLU[n] / 1e6 + M.kwh.PRIVAT[n] / 1e6, 1) + ' GWh/bulan') +
+      kc('Pendapatan ' + ytd + ' 2026', 'Rp' + gnf(T.rpYtd26 / 1e9, 1), 'miliar', gr(T.rpYtd26, T.rpYtd25) + ' dari Rp' + gnf(T.rpYtd25 / 1e9, 1) + ' miliar', 'Rata-rata Rp' + gnf(T.rpYtd26 / T.kwhYtd26) + '/kWh') + '</div>';
     var sp = K[0];
-    k1 += '<div class="ev-kes k-n"><b>KESIMPULAN</b><span><strong>Penjualan Jan–Okt 2026 naik ' + gr(T.kwhYtd26, T.kwhYtd25) + ', terutama dari BU SPKLU</strong> (' + gnf(sp.kwhYtd26 / 1e6, 1) + ' GWh, ' + gr(sp.kwhYtd26, sp.kwhYtd25) + '; ' + gnf(sp.kwhYtd26 / T.kwhYtd26 * 100, 0) + '% dari total). Pertumbuhan berasal dari pelanggan baru dan dari pemakaian per SPKLU yang terus naik.</span></div>' +
+    k1 += '<div class="ev-kes k-n"><b>KESIMPULAN</b><span><strong>Penjualan ' + ytd + ' 2026 naik ' + gr(T.kwhYtd26, T.kwhYtd25) + ', terutama dari BU SPKLU</strong> (' + gnf(sp.kwhYtd26 / 1e6, 1) + ' GWh, ' + gr(sp.kwhYtd26, sp.kwhYtd25) + '; ' + gnf(sp.kwhYtd26 / T.kwhYtd26 * 100, 0) + '% dari total). Pertumbuhan berasal dari pelanggan baru dan dari pemakaian per SPKLU yang terus naik.</span></div>' +
       '<p class="ev-note">*MVA perubahan daya memakai daya setelah perubahan (bruto) karena daya lama tidak ada di data. Pendapatan = RPPTL seluruh pemakaian pelanggan penerima, bukan hanya tambahan dari insentif.</p>';
     /* bulanan */
     var LG = '<div class="ev-lg">' + K.map(function (k) { return '<span><i class="pc-k' + KC[k.id] + '"></i>' + esc(nmK(k)) + '</span>'; }).join('') + '</div>';
@@ -531,28 +535,28 @@
         }).join('') + '</div></div>'; }).join('') + LG + '<p class="ev-note">' + esc(unit) + '</p>';
     }
     var bln = '<div class="pc-ctl"><div class="ev-tabs"><button type="button" class="on" data-ptab="kwh">Penjualan (GWh)</button><button type="button" data-ptab="rp">Pendapatan (Rp miliar)</button><button type="button" data-ptab="akt">Pelanggan aktif</button></div><div class="ev-tabs pc-yrs"><button type="button" data-pyr="2025">2025</button><button type="button" class="on" data-pyr="2026">2026</button></div></div>' +
-      '<div class="pc-pane" data-ppane="kwh">' + chart('kwh', 1e6, function (v) { return gnf(v, 1); }, 'GWh per bulan. Data tersedia Jan 2025–Okt 2026.') + '</div>' +
+      '<div class="pc-pane" data-ppane="kwh">' + chart('kwh', 1e6, function (v) { return gnf(v, 1); }, 'GWh per bulan. Data tersedia Jan 2025–' + bA + ' 2026.') + '</div>' +
       '<div class="pc-pane" data-ppane="rp" hidden>' + chart('rp', 1e9, function (v) { return gnf(v, 1); }, 'Rp miliar per bulan (RPPTL).') + '</div>' +
       '<div class="pc-pane" data-ppane="akt" hidden>' + chart('aktif', 1, function (v) { return gnf(v); }, 'Pelanggan dengan pemakaian kWh > 0 pada bulan tersebut.') + '</div>';
     /* per kategori */
     var rows = [['Pelanggan', function (k) { return gnf(k.plg); }], ['Pasang baru / perubahan daya', function (k) { return gnf(k.pb) + ' / ' + gnf(k.pd); }],
       ['Daya (MVA)', function (k) { return gnf(k.mva, 1); }], ['BP terbayar (Rp miliar)', function (k) { return gnf(k.bp / 1e9, 1); }],
-      ['kWh 2025 (GWh)', function (k) { return gnf(k.kwh25 / 1e6, 1); }], ['kWh Jan–Okt 2025 (GWh)', function (k) { return gnf(k.kwhYtd25 / 1e6, 1); }],
-      ['kWh Jan–Okt 2026 (GWh)', function (k) { return '<b>' + gnf(k.kwhYtd26 / 1e6, 1) + '</b>'; }], ['Pertumbuhan kWh', function (k) { return '<span class="ok">' + gr(k.kwhYtd26, k.kwhYtd25) + '</span>'; }],
-      ['Pendapatan Jan–Okt 2026 (Rp miliar)', function (k) { return gnf(k.rpYtd26 / 1e9, 1); }], ['Rata-rata Rp/kWh 2026', function (k) { return gnf(k.rpYtd26 / k.kwhYtd26); }],
-      ['Pelanggan aktif Okt 2025 → Okt 2026', function (k) { return gnf(k.aktifOkt25) + ' → ' + gnf(k.aktifOkt26); }],
-      ['kWh per pelanggan aktif, Okt 2026', function (k) { var i = M.aktif[k.id][21]; return gnf(M.kwh[k.id][21] / i) + ' <small class="mu">(Okt 2025: ' + gnf(M.kwh[k.id][9] / M.aktif[k.id][9]) + ')</small>'; }]];
+      ['kWh 2025 (GWh)', function (k) { return gnf(k.kwh25 / 1e6, 1); }], ['kWh ' + ytd + ' 2025 (GWh)', function (k) { return gnf(k.kwhYtd25 / 1e6, 1); }],
+      ['kWh ' + ytd + ' 2026 (GWh)', function (k) { return '<b>' + gnf(k.kwhYtd26 / 1e6, 1) + '</b>'; }], ['Pertumbuhan kWh', function (k) { return '<span class="ok">' + gr(k.kwhYtd26, k.kwhYtd25) + '</span>'; }],
+      ['Pendapatan ' + ytd + ' 2026 (Rp miliar)', function (k) { return gnf(k.rpYtd26 / 1e9, 1); }], ['Rata-rata Rp/kWh 2026', function (k) { return gnf(k.rpYtd26 / k.kwhYtd26); }],
+      ['Pelanggan aktif ' + bA + ' 2025 → ' + bA + ' 2026', function (k) { return gnf(akt(k.id, n0)) + ' → ' + gnf(akt(k.id, n)); }],
+      ['kWh per pelanggan aktif, ' + bA + ' 2026', function (k) { var i = M.aktif[k.id][n]; return gnf(M.kwh[k.id][n] / i) + ' <small class="mu">(' + bA + ' 2025: ' + gnf(M.kwh[k.id][n0] / M.aktif[k.id][n0]) + ')</small>'; }]];
     var KT = K.concat([T]); T.nama = 'Total'; T.id = 'T';
     var kt = '<div class="table-wrap"><table class="tbl"><thead><tr><th>Indikator</th>' + K.map(function (k) { return '<th class="num">' + esc(k.nama) + '</th>'; }).join('') + '<th class="num">Total</th></tr></thead><tbody>' +
-      rows.map(function (r, i) { return '<tr><td>' + r[0] + '</td>' + KT.map(function (k) { return '<td class="num">' + (k.id === 'T' && i === 11 ? (function () { var a = T.aktifOkt26, v = K.reduce(function (s, x) { return s + M.kwh[x.id][21]; }, 0); return gnf(v / a); })() : r[1](k)) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>' +
-      '<p class="ev-note">Penjualan BU SPKLU per pelanggan aktif naik dari ' + gnf(M.kwh.SPKLU[9] / M.aktif.SPKLU[9]) + ' menjadi ' + gnf(M.kwh.SPKLU[21] / M.aktif.SPKLU[21]) + ' kWh per bulan (Okt 2025 → Okt 2026), sehingga kenaikan tidak hanya berasal dari bertambahnya pelanggan.</p>';
+      rows.map(function (r, i) { return '<tr><td>' + r[0] + '</td>' + KT.map(function (k) { return '<td class="num">' + (k.id === 'T' && i === 11 ? (function () { var a = akt('T', n), v = K.reduce(function (s, x) { return s + M.kwh[x.id][n]; }, 0); return gnf(v / a); })() : r[1](k)) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>' +
+      '<p class="ev-note">Penjualan BU SPKLU per pelanggan aktif naik dari ' + gnf(M.kwh.SPKLU[n0] / M.aktif.SPKLU[n0]) + ' menjadi ' + gnf(M.kwh.SPKLU[n] / M.aktif.SPKLU[n]) + ' kWh per bulan (' + bA + ' 2025 → ' + bA + ' 2026), sehingga kenaikan tidak hanya berasal dari bertambahnya pelanggan.</p>';
     /* tahun nyala */
     var YR = ['s.d. 2024', '2025', '2026', 'Tidak tercatat'], NY = {}; H.nyala.forEach(function (x) { NY[x.kat + '|' + x.tahun] = x; });
     var ny = '<div class="table-wrap"><table class="tbl"><thead><tr><th>Tahun nyala</th>' + K.map(function (k) { return '<th class="num">' + esc(k.nama) + '</th>'; }).join('') + '<th class="num">Total</th></tr></thead><tbody>' +
       YR.map(function (y) { var tp = 0, tm = 0; return '<tr><td>' + y + '</td>' + K.map(function (k) { var x = NY[k.id + '|' + y] || { plg: 0, mva: 0 }; tp += x.plg; tm += x.mva; return '<td class="num">' + gnf(x.plg) + ' plg · ' + gnf(x.mva, 1) + ' MVA</td>'; }).join('') + '<td class="num"><b>' + gnf(tp) + ' plg · ' + gnf(tm, 1) + ' MVA</b></td></tr>'; }).join('') +
       '</tbody></table></div><p class="ev-note">Sejak juknis berlaku (29 Juli 2026): ' + gnf(T.juknisBaru) + ' pelanggan, ' + gnf(T.mvaJuknisBaru, 1) + ' MVA (BU SPKLU ' + gnf(K[0].juknisBaru) + ' plg · ' + gnf(K[0].mvaJuknisBaru, 1) + ' MVA; BU SPBKLU ' + gnf(K[1].juknisBaru) + ' plg · ' + gnf(K[1].mvaJuknisBaru, 1) + ' MVA; instalasi privat ' + gnf(K[2].juknisBaru) + ' plg · ' + gnf(K[2].mvaJuknisBaru, 1) + ' MVA). Pelanggan yang nyala sebelumnya menerima diskon dari ketentuan program versi sebelumnya.</p>';
     /* per UID */
-    var ut = '<div class="table-wrap"><table class="tbl"><thead><tr><th>UID/UIW</th><th class="num">Pelanggan</th><th class="num">SPKLU / SPBKLU / Privat</th><th class="num">Daya (MVA)</th><th class="num">Pangsa MVA</th><th class="num">kWh Jan–Okt 2026 (GWh)</th></tr></thead><tbody>' +
+    var ut = '<div class="table-wrap"><table class="tbl"><thead><tr><th>UID/UIW</th><th class="num">Pelanggan</th><th class="num">SPKLU / SPBKLU / Privat</th><th class="num">Daya (MVA)</th><th class="num">Pangsa MVA</th><th class="num">kWh ' + ytd + ' 2026 (GWh)</th></tr></thead><tbody>' +
       H.uid.map(function (u) { return '<tr><td>' + esc(u.nama) + '</td><td class="num">' + gnf(u.plg) + '</td><td class="num">' + gnf(u.spklu) + ' / ' + gnf(u.spbklu) + ' / ' + gnf(u.privat) + '</td><td class="num">' + gnf(u.mva, 1) + '</td><td class="num">' + gnf(u.mva / T.mva * 100, 1) + '%</td><td class="num">' + gnf(u.kwh26 / 1e6, 2) + '</td></tr>'; }).join('') +
       '</tbody><tfoot><tr><td><b>Total</b></td><td class="num">' + gnf(T.plg) + '</td><td class="num">' + gnf(K[0].plg) + ' / ' + gnf(K[1].plg) + ' / ' + gnf(K[2].plg) + '</td><td class="num">' + gnf(T.mva, 1) + '</td><td class="num">100%</td><td class="num">' + gnf(T.kwhYtd26 / 1e6, 2) + '</td></tr></tfoot></table></div>' +
       '<p class="ev-note">' + esc(H.catatanUid) + '</p>';
@@ -730,6 +734,7 @@
     var T = ths.reduce(function (a, t) { return a + tot[t]; }, 0), last = tot[ths[ths.length - 1]], kontrak = PL.reduce(function (a, x) { return a + x.kontrakBulanan; }, 0);
     var y25 = sumY(2025), y26 = sumY(2026), p26 = Object.keys(pro).reduce(function (a, t) { return a + pro[t]; }, 0);
     var rp = function (mwh) { return mwh * hg; };
+    var pk = Object.keys(pro).sort(), pLbl = pk.length ? BLN[+pk[0].slice(4) - 1] + (pk.length > 1 ? '–' + BLN[+pk[pk.length - 1].slice(4) - 1] : '') + ' ' + pk[0].slice(0, 4) : '';
     var cap = '<div class="evh-cap pcap-card" style="--bd:' + esc(kat.warna || '#0A72BA') + '"><span class="t">CAPAIAN PRODUK</span><div class="pc-grid">' +
       [['Block sale kumulatif', gnf(T), 'MWh'], ['Nilai penjualan', 'Rp' + gnf(rp(T) / 1e9, 2), 'miliar'], ['Pelanggan', gnf(PL.length), 'pelanggan'], ['Volume berjalan', gnf(last), 'MWh/bulan']].map(function (z) {
         return '<div><small>' + z[0] + '</small><b>' + z[1] + ' <span>' + z[2] + '</span></b></div>'; }).join('') + '</div>' +
@@ -747,11 +752,11 @@
         return '<div' + (v == null ? ' class="nil"' : isP ? ' class="pro"' : '') + '>' + (v != null ? '<em>' + fmt(v) + '</em><i style="height:' + (v / mx * 100).toFixed(1) + '%"></i>' : '<i></i>') + '<span>' + b + '</span></div>'; }).join('') + '</div>';
     }
     var pane = function (key, fn, fmt, unit) { return '<div class="pc-pane" data-ppane="' + key + '"' + (key === 'mwh' ? '' : ' hidden') + '>' + vc(2025, fn, fmt) + vc(2026, fn, fmt) + '<div class="ev-lg"><span><i class="b"></i>Realisasi</span><span><i class="pro"></i>Proyeksi (volume berjalan)</span><span class="mu">' + esc(unit) + '</span></div></div>'; };
-    var bln = '<div class="ev-bs"><div><small>Terjual 2025</small><b>' + gnf(y25) + ' <span>MWh</span></b></div><div><small>Terjual 2026 s.d. ' + esc(H.akhirData.split(' ')[0]) + '</small><b>' + gnf(y26) + ' <span>MWh</span></b></div><div><small>Proyeksi Okt–Des 2026</small><b>' + gnf(p26) + ' <span>MWh</span></b></div></div>' +
+    var bln = '<div class="ev-bs"><div><small>Terjual 2025</small><b>' + gnf(y25) + ' <span>MWh</span></b></div><div><small>Terjual 2026 s.d. ' + esc(H.akhirData.split(' ')[0]) + '</small><b>' + gnf(y26) + ' <span>MWh</span></b></div>' + (p26 ? '<div><small>Proyeksi ' + pLbl + '</small><b>' + gnf(p26) + ' <span>MWh</span></b></div>' : '') + '</div>' +
       '<div class="pc-ctl"><div class="ev-tabs"><button type="button" class="on" data-ptab="mwh">Volume (MWh)</button><button type="button" data-ptab="rp">Nilai (Rp juta)</button></div><div class="ev-tabs pc-yrs"><button type="button" data-pyr="2025">2025</button><button type="button" class="on" data-pyr="2026">2026</button></div></div>' +
       pane('mwh', function (v) { return v; }, function (v) { return gnf(v); }, 'MWh per bulan') + pane('rp', function (v) { return rp(v) / 1e6; }, function (v) { return gnf(v, 0); }, 'Rp juta per bulan') +
       '<p class="ev-note">' + esc(H.metode) + '</p>';
-    var rin = '<div class="table-wrap"><table class="tbl"><thead><tr><th>Pelanggan</th><th class="num">2025 (MWh)</th><th class="num">2026 s.d. Sep (MWh)</th><th class="num">Kumulatif (MWh)</th><th>Porsi</th><th class="num">Nilai (Rp juta)</th><th class="num">Pembelian awal</th><th class="num">Volume berjalan</th></tr></thead><tbody>' +
+    var rin = '<div class="table-wrap"><table class="tbl"><thead><tr><th>Pelanggan</th><th class="num">2025 (MWh)</th><th class="num">2026 s.d. ' + esc(H.akhirData.split(' ')[0]) + ' (MWh)</th><th class="num">Kumulatif (MWh)</th><th>Porsi</th><th class="num">Nilai (Rp juta)</th><th class="num">Pembelian awal</th><th class="num">Volume berjalan</th></tr></thead><tbody>' +
       PL.map(function (x) { var a = 0, b = 0; ths.forEach(function (t) { if (Math.floor(t / 100) === 2025) a += x.mwh[t] || 0; else b += x.mwh[t] || 0; }); var k = a + b;
         return '<tr><td>' + esc(x.nama) + '</td><td class="num">' + gnf(a) + '</td><td class="num">' + gnf(b) + '</td><td class="num">' + gnf(k) + '</td><td><span class="ev-sh" style="width:' + (k / T * 110).toFixed(0) + 'px"></span>' + gnf(k / T * 100, 1) + '%</td><td class="num">' + gnf(rp(k) / 1e6) + '</td><td class="num">' + gnf(x.mwh[ths[0]]) + ' MWh</td><td class="num">' + gnf(x.kontrakBulanan) + ' MWh/bln</td></tr>'; }).join('') +
       '</tbody><tfoot><tr><td><b>Total</b></td><td class="num">' + gnf(y25) + '</td><td class="num">' + gnf(y26) + '</td><td class="num">' + gnf(T) + '</td><td>100%</td><td class="num">' + gnf(rp(T) / 1e6) + '</td><td class="num">' + gnf(tot[ths[0]]) + ' MWh</td><td class="num">' + gnf(kontrak) + ' MWh/bln</td></tr></tfoot></table></div>' +
